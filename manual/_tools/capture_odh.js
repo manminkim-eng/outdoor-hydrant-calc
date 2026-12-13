@@ -18,7 +18,7 @@ const EX={
     segs:[sg({flow:700,dia:100,len:150,e90:6,teeS:3,gate:2,check:1}),sg({flow:350,dia:80,len:30,e90:2,teeB:1,angle:1})]},
 };
 const FREEZE=`(()=>{const T=new Date(2026,9,15,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
-const HIDE='#toast,.toast,#pwa-banner,#pwa-install-bar,#ios-guide-modal,.pwa-banner{display:none!important}';
+const HIDE='#toast,.toast,#pwa-banner,#pwa-install-bar,#ios-guide-modal,.pwa-banner{display:none!important} .mm-hdr{position:static!important}';   /* 머리 고정(MM-HEADER)이 잘라 찍는 그림 윗부분을 가리므로 캡처 때만 푼다(2026-12-13) */
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__box=t=>{const h=[...document.querySelectorAll('.box-header,.box-hd')].find(x=>x.textContent.includes(t)&&__vis(x));return h?h.parentElement:null;};
 window.__lab=t=>{const l=[...document.querySelectorAll('label')].find(x=>x.textContent.trim().startsWith(t)&&__vis(x));return l?l.parentElement:null;};
