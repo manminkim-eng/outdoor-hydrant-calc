@@ -58,6 +58,7 @@ EXTRA_CSS = """<style>
 #fig-s12_formula,#fig-s13_formula_src,#fig-s14_formula_head{max-width:560px}
 #fig-s16_a4page{max-width:560px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media screen and (min-width:1241px){.k1w td:first-child,.k1w th:first-child{white-space:nowrap}}
 @media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
 .eq .c{display:block;margin-top:2px}
 .pair>div{min-width:0}
@@ -74,6 +75,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KX = lambda t: '<div class="k1w">' + t + '</div>'   # 첫 칸 한 줄(넓은 화면 1241px 이상만)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 TOC = [
@@ -309,11 +311,11 @@ S.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span></h2>
 <h3 id="a1">A1. 예제 입력값</h3>
 {BR(K(T([inrow('예제 A', IA), inrow('예제 B', IB), inrow('예제 C', IC)], ['예제', '조건', '배관 구간'])))}
 <h3 id="a2">A2. 예제 결과</h3>
-{BR(T([rrow('예제 A', A), rrow('예제 B', Bx), rrow('예제 C', C)], ['예제', '개수', '토출량(L/min)', '수원(m³)', 'h₂(m)', '전양정(m)', 'HP', '사용압력·체절(MPa)', '최저 방수압(MPa)'], num_cols=(1, 2, 3, 4, 5, 6, 7, 8)))}
+{BR(KX(T([rrow('예제 A', A), rrow('예제 B', Bx), rrow('예제 C', C)], ['예제', '개수', '토출량(L/min)', '수원(m³)', 'h₂(m)', '전양정(m)', 'HP', '사용압력·체절(MPa)', '최저 방수압(MPa)'], num_cols=(1, 2, 3, 4, 5, 6, 7, 8))))}
 <p>예제 C는 체절압력 {f3(C['Pshut'])} MPa로 1.2 MPa 이상이라 KS D 3507이 「배관 부적합」이고, 최저 소화전 방수압이 0.7 MPa를 넘어 펌프 기준 {f1(C['hStar'])} m 미만 호스접결구에 감압장치를 검토합니다.</p>
 <h3 id="a3">A3. 버전 변경 내역</h3>
 {K(T([
- [f'Ver-6.1 · {REL} ({UPD})', '체절압력 법령해석 번호 정정(412390 → 2657967) · 그림 1장 갱신 — 계산 변경 없음'],
+ [f'Ver-6.1 · v6.1.13 ({UPD})', '체절압력 법령해석 번호 정정(412390 → 2657967) · 그림 1장 갱신 — 계산 변경 없음'],
  ['Ver-6.1 · v6.1.12 (2026-12-13)', '「계산식 안내」 창 — 판 표기 정정(Ver-6.1) · 그림 3장 갱신 — 계산 · 예제 변경 없음'],
  ['Ver-6.1 · v6.1.11 (2026-12-13)', '화면 그림 11장 갱신 — 「핵심기준」 카드 삭제(v6.1.11) · A4 계산서 인쇄 개정(표 선 · 머리 공사명 띠) · 오른쪽 아래 단추 위치 — 본문 · 계산 · 예제 변경 없음'],
  ['Ver-6.1 · v6.1.4 (2026-11-25)', '매뉴얼 판 표기 통일 — Ver-5.1 → Ver-6.1(도구 판 6.1.x와 맞춤) · PDF 이름 「…_Ver-6.1.pdf」 · 대상 프로그램 판 · 작성일 갱신 — 본문 · 계산 · 예제 변경 없음'],
